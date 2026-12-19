@@ -24,15 +24,27 @@ let certCache: CertCache = {
 };
 
 function getFirebaseProjectId(): string {
-  const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
-  if (fs.existsSync(configPath)) {
-    const raw = fs.readFileSync(configPath, 'utf-8');
-    const parsed = JSON.parse(raw) as { projectId?: string };
-    if (parsed.projectId) {
-      return parsed.projectId;
+  const envProjectId =
+    process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID;
+  if (envProjectId && envProjectId.trim().length > 0) {
+    return envProjectId.trim();
+  }
+
+  const candidatePaths = [
+    path.resolve(process.cwd(), 'firebase-applet-config.json'),
+    path.resolve(process.cwd(), '..', 'firebase-applet-config.json'),
+  ];
+
+  for (const configPath of candidatePaths) {
+    if (fs.existsSync(configPath)) {
+      const raw = fs.readFileSync(configPath, 'utf-8');
+      const parsed = JSON.parse(raw) as { projectId?: string };
+      if (parsed.projectId) {
+        return parsed.projectId;
+      }
     }
   }
-  throw new Error('Firebase project configuration is missing.');
+  throw new Error('Firebase project configuration is missing. Set FIREBASE_PROJECT_ID in environment variables.');
 }
 
 async function fetchGooglePublicCerts(): Promise<Record<string, string>> {

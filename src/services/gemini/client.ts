@@ -19,6 +19,11 @@ async function authorizedPost<TResponse>(url: string, body: unknown): Promise<TR
 
   const payload = (await response.json().catch(() => ({}))) as TResponse & { error?: string };
   if (!response.ok) {
+    if (response.status === 404 && !payload.error) {
+      throw new Error(
+        'AI API endpoint not found (404). Make sure the server or Netlify Functions are deployed with netlify.toml and GEMINI_API_KEY is set in your host environment variables.'
+      );
+    }
     throw new Error(payload.error || `Request failed with status ${response.status}.`);
   }
 
