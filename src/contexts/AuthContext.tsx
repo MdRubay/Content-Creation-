@@ -13,7 +13,7 @@ import {
 } from 'firebase/auth';
 import {
   auth,
-  BOOTSTRAPPED_ADMIN_EMAIL,
+  isBootstrappedAdminEmail,
   googleProvider,
 } from '../services/firebase/config';
 import {
@@ -91,7 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const effectiveAdmin =
         adminFlag ||
         userProfile.role === 'admin' ||
-        (user.emailVerified && user.email === BOOTSTRAPPED_ADMIN_EMAIL);
+        (user.emailVerified && isBootstrappedAdminEmail(user.email));
       setIsAdmin(effectiveAdmin);
 
       if (syncedThemeUidRef.current !== user.uid) {

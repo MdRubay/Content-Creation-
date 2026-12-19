@@ -14,7 +14,7 @@ import {
   where,
 } from 'firebase/firestore';
 import {
-  BOOTSTRAPPED_ADMIN_EMAIL,
+  isBootstrappedAdminEmail,
   db,
 } from './config';
 import { handleFirestoreError, OperationType } from './errors';
@@ -128,7 +128,7 @@ export async function updateUserProfile(
 }
 
 export async function checkIsAdminUser(uid: string, email?: string | null, emailVerified?: boolean): Promise<boolean> {
-  if (emailVerified && email === BOOTSTRAPPED_ADMIN_EMAIL) {
+  if (emailVerified && isBootstrappedAdminEmail(email)) {
     return true;
   }
   const path = `admins/${uid}`;
