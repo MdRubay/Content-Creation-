@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>It's Rubay Content Writer — Create Smarter. Write Better. Grow with AI.</title>
+    <meta
+      name="description"
+      content="Create Smarter. Write Better. Grow with AI. All-in-one AI content writing, SEO, social media, digital marketing, business, productivity, and video script platform."
+    />
+    <meta property="og:title" content="It's Rubay Content Writer" />
+    <meta
+      property="og:description"
+      content="Create Smarter. Write Better. Grow with AI. All-in-one AI content writing, SEO, social media, digital marketing, business, productivity, and video script platform."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='100%25' stop-color='%230EA5E9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14c-8.2 0-14 5.8-14 13.4 0 4.4 2.1 8.3 5.5 10.7L21 48l11-4.8L43 48l-2.5-9.9c3.4-2.4 5.5-6.3 5.5-10.7C46 19.8 40.2 14 32 14zm0 7.5l3.2 7.5-3.2 5.5-3.2-5.5L32 21.5z' fill='%23E0F2FE'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#BDD7FF] text-[#061634] dark:bg-[#061128] dark:text-sky-50 antialiased">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rubay_writer_theme');
+          var isDark =
+            stored === 'dark' ||
+            (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

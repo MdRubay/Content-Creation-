@@ -1,0 +1,6 @@
+{
+  "name": "Rajshahi AI 3rd Batch Content Writer",
+  "description": "Create Smarter. Write Better. Grow with AI. All-in-one AI content writing, SEO, social media, digital marketing, business, productivity, and video script platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
