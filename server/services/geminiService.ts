@@ -16,10 +16,10 @@ const FREE_TIER_FALLBACKS: Record<string, string[]> = {
 export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 function getAiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     throw new Error(
-      'GEMINI_API_KEY is not configured. Please add your Gemini API key in Settings > Secrets.'
+      'GEMINI_API_KEY is missing. On Netlify, add GEMINI_API_KEY in Site configuration > Environment variables (scope: Functions/All), then trigger a new deploy. On AI Studio, add it in Settings > Secrets.'
     );
   }
 
